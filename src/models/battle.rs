@@ -40,6 +40,9 @@ pub struct Battle {
         deserialize_with = "deserialize_offset_date_time"
     )]
     pub archived_at: Option<OffsetDateTime>,
+
+    pub accepted: Option<bool>,
+    pub rejected: Option<bool>,
 }
 
 impl Battle {
@@ -62,6 +65,8 @@ impl Battle {
             created_at: None,
             updated_at: None,
             archived_at: None,
+            accepted: None,
+            rejected: None,
         }
     }
 

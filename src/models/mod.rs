@@ -1,4 +1,5 @@
 pub mod battle;
+pub mod battle_queue;
 pub mod battle_log;
 pub mod battle_status;
 pub mod effect;
