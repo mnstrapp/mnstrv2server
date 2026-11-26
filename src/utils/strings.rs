@@ -31,22 +31,12 @@
 /// Returns a new String in snake_case format
 pub fn camel_to_snake_case(camel: String) -> String {
     let mut snake = String::with_capacity(camel.len() + 4);
-    let mut chars = camel.chars().peekable();
-
-    while let Some(current) = chars.next() {
-        if let Some(&next) = chars.peek() {
-            if current.is_ascii_lowercase() && next.is_ascii_uppercase() {
-                snake.push(current);
-                snake.push('_');
-            } else {
-                snake.push(current.to_ascii_lowercase());
-            }
-        } else {
-            // Handle the last character
-            snake.push(current.to_ascii_lowercase());
+    for (index, current) in camel.chars().enumerate() {
+        if index > 0 && current.is_ascii_uppercase() {
+            snake.push('_');
         }
+        snake.push(current.to_ascii_lowercase());
     }
-
     snake
 }
 
