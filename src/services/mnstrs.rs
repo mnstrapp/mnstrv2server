@@ -6,9 +6,11 @@ use crate::{
     proto::{
         CollectMnstrRequest, CollectMnstrResponse, CreateMnstrBatchRequest,
         CreateMnstrBatchResponse, CreateMnstrRequest, CreateMnstrResponse, GetMnstrByQrCodeRequest,
-        GetMnstrByQrCodeResponse, ListMnstrsRequest, ListMnstrsResponse, Mnstr as GrpcMnstr, MnstrInput,
-        MnstrOrderBy as GrpcMnstrOrderBy, MnstrOrderDirection as GrpcMnstrOrderDirection, UpdateMnstrBatchRequest, UpdateMnstrBatchResponse,
-        UpdateMnstrRequest, UpdateMnstrResponse, mnstr_service_server::MnstrService,
+        GetMnstrByQrCodeResponse, ListMnstrsRequest, ListMnstrsResponse, Mnstr as GrpcMnstr,
+        MnstrInput, MnstrOrderBy as GrpcMnstrOrderBy,
+        MnstrOrderDirection as GrpcMnstrOrderDirection, UpdateMnstrBatchRequest,
+        UpdateMnstrBatchResponse, UpdateMnstrRequest, UpdateMnstrResponse,
+        mnstr_service_server::MnstrService,
     },
     services::helpers::get_user_from_token,
 };
@@ -466,7 +468,9 @@ impl MnstrService for MnstrServiceImpl {
             }
         };
 
-        let order_by = request.order_by.unwrap_or(GrpcMnstrOrderBy::default().into());
+        let order_by = request
+            .order_by
+            .unwrap_or(GrpcMnstrOrderBy::default().into());
         let order_direction = request
             .order_direction
             .unwrap_or(GrpcMnstrOrderDirection::default().into());

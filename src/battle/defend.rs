@@ -1,8 +1,8 @@
-use crate::models::mnstr::Mnstr;
 use crate::battle::helpers::roll_dice;
+use crate::models::mnstr::Mnstr;
 
 pub fn rest(defender: &mut Mnstr) -> i32 {
-    let mut defense = roll_dice(20)as i32;
+    let mut defense = roll_dice(20) as i32;
     if (defense + defender.current_defense) >= defender.max_defense {
         defense = defender.max_defense;
     }

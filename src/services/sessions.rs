@@ -1,7 +1,11 @@
 use crate::{
     models::{session::Session, user::User},
     proto::{
-        ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, LogoutRequest, LogoutResponse, RegisterRequest, RegisterResponse, ResetPasswordRequest, ResetPasswordResponse, UnregisterRequest, UnregisterResponse, VerifyEmailRequest, VerifyEmailResponse, VerifyPhoneRequest, VerifyPhoneResponse, session_service_server::SessionService
+        ForgotPasswordRequest, ForgotPasswordResponse, LoginRequest, LoginResponse, LogoutRequest,
+        LogoutResponse, RegisterRequest, RegisterResponse, ResetPasswordRequest,
+        ResetPasswordResponse, UnregisterRequest, UnregisterResponse, VerifyEmailRequest,
+        VerifyEmailResponse, VerifyPhoneRequest, VerifyPhoneResponse,
+        session_service_server::SessionService,
     },
     services::helpers::get_user_from_token,
     utils::{
@@ -214,8 +218,7 @@ impl SessionService for SessionServiceImpl {
             Err(e) => {
                 println!(
                     "[SessionServiceImpl::reset_password] Failed to get user for code {}: {:?}",
-                    code,
-                    e
+                    code, e
                 );
                 return Err(Status::not_found("Unable to reset password"));
             }
@@ -318,12 +321,18 @@ impl SessionService for SessionServiceImpl {
         let mut user = match get_user_from_token(request.token.clone()).await {
             Ok(user) => user,
             Err(e) => {
-                println!("[SessionServiceImpl::unregister] Failed to get user: {:?}", e);
+                println!(
+                    "[SessionServiceImpl::unregister] Failed to get user: {:?}",
+                    e
+                );
                 return Err(Status::not_found("Unable to unregister"));
             }
         };
         if let Some(error) = user.delete_permanent().await {
-            println!("[SessionServiceImpl::unregister] Failed to delete user: {:?}", error);
+            println!(
+                "[SessionServiceImpl::unregister] Failed to delete user: {:?}",
+                error
+            );
             return Err(Status::internal(error.to_string()));
         }
         Ok(Response::new(UnregisterResponse { success: true }))

@@ -7,10 +7,10 @@ use time::OffsetDateTime;
 use crate::{
     database::{traits::DatabaseResource, values::DatabaseValue},
     delete_resource_where_fields, find_all_resources_where_fields,
-    find_all_resources_where_fields_in, find_one_resource_where_fields,
-    insert_resource, insert_resource_batch,
+    find_all_resources_where_fields_in, find_one_resource_where_fields, insert_resource,
+    insert_resource_batch,
     models::{generated::mnstr_xp::XP_FOR_LEVEL, user::User},
-    proto::{Mnstr as GrpcMnstr, MnstrOrderBy as GrpcMnstrOrderBy },
+    proto::{Mnstr as GrpcMnstr, MnstrOrderBy as GrpcMnstrOrderBy},
     update_resource, update_resource_batch,
     utils::time::{deserialize_offset_date_time, serialize_offset_date_time},
 };

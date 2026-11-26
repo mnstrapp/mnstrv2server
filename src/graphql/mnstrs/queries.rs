@@ -1,6 +1,9 @@
 use juniper::FieldError;
 
-use crate::{graphql::Ctx, models::mnstr::{Mnstr, MnstrOrderBy, MnstrOrderDirection}};
+use crate::{
+    graphql::Ctx,
+    models::mnstr::{Mnstr, MnstrOrderBy, MnstrOrderDirection},
+};
 
 pub type MnstrOrderByInput = MnstrOrderBy;
 pub type MnstrOrderDirectionInput = MnstrOrderDirection;

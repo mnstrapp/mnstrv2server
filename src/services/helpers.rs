@@ -1,5 +1,8 @@
+use crate::{
+    models::{session::Session, user::User},
+    utils::sessions::validate_session,
+};
 use anyhow::Error;
-use crate::{models::{session::Session, user::User}, utils::sessions::validate_session};
 
 pub async fn get_user_from_token(token: String) -> Result<User, Error> {
     let mut session = match Session::find_one_by_token(token).await {

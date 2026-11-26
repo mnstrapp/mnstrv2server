@@ -1,5 +1,5 @@
-use crate::models::mnstr::Mnstr;
 use crate::battle::helpers::roll_dice;
+use crate::models::mnstr::Mnstr;
 
 pub fn attack(attacker: &mut Mnstr, defender: &mut Mnstr) -> (bool, i32) {
     let attacker_roll = roll_dice(20) + (attacker.current_magic / 20) as i32;

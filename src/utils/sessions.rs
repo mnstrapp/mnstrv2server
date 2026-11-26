@@ -12,7 +12,7 @@ pub async fn validate_session<T: SessionTrait<T>>(session: &mut T) -> Option<any
     session.update_expired().await
 }
 
-pub async fn get_user_from_token<T: SessionTrait<T> >(token: String) -> Result<User, Error> {
+pub async fn get_user_from_token<T: SessionTrait<T>>(token: String) -> Result<User, Error> {
     let mut session = match T::find_one_by_token(token).await {
         Ok(session) => session,
         Err(e) => return Err(e.into()),
