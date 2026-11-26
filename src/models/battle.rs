@@ -178,6 +178,8 @@ impl DatabaseResource for Battle {
             created_at,
             updated_at,
             archived_at,
+            accepted: row.try_get("accepted").unwrap_or(None),
+            rejected: row.try_get("rejected").unwrap_or(None),
         })
     }
     fn has_id() -> bool {

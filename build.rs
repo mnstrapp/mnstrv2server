@@ -1,6 +1,6 @@
 use std::{fs, io::Write};
 
-fn main() -> Result<(), Box<dyn std::error::Error>>  {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     generate_protos()?;
     generate_level_xp();
     generate_mnstr_xp();
@@ -19,6 +19,7 @@ fn generate_protos() -> Result<(), Box<dyn std::error::Error>> {
                 "mnstrapp/mnstrv2proto/session.proto",
                 "mnstrapp/mnstrv2proto/mnstr.proto",
                 "mnstrapp/mnstrv2proto/wallets.proto",
+                "mnstrapp/mnstrv2proto/battles.proto",
             ],
             &["mnstrapp/mnstrv2proto"],
         )?;
