@@ -1,5 +1,5 @@
-use crate::models::mnstr::Mnstr;
 use crate::battle::helpers::roll_dice;
+use crate::models::mnstr::Mnstr;
 
 pub fn attack(attacker: &mut Mnstr, defender: &mut Mnstr) -> (bool, i32) {
     let attacker_roll = roll_dice(20)
@@ -33,12 +33,12 @@ pub fn attack(attacker: &mut Mnstr, defender: &mut Mnstr) -> (bool, i32) {
     if attacker.current_speed < 0 {
         attacker.current_speed = 0;
     }
-    
+
     defender.current_defense -= 1;
     if defender.current_defense < 0 {
         defender.current_defense = 0;
     }
-    
+
     defender.current_intelligence -= 1;
     if defender.current_intelligence < 0 {
         defender.current_intelligence = 0;

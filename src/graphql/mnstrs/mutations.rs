@@ -2,7 +2,15 @@ use juniper::{FieldError, GraphQLInputObject};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 
-use crate::{database::values::DatabaseValue, graphql::Ctx, models::{mnstr::{DEFAULT_STAT_VALUE, Mnstr}, session::Session}, utils::sessions::{get_user_from_token}};
+use crate::{
+    database::values::DatabaseValue,
+    graphql::Ctx,
+    models::{
+        mnstr::{DEFAULT_STAT_VALUE, Mnstr},
+        session::Session,
+    },
+    utils::sessions::get_user_from_token,
+};
 
 #[derive(Debug, Serialize, Deserialize, GraphQLInputObject, Clone)]
 pub struct BatchMnstrInput {
@@ -145,12 +153,7 @@ pub async fn collect(ctx: &Ctx, mnstr_qr_code: String) -> Result<Mnstr, FieldErr
         }
     };
 
-    let mut mnstr = Mnstr::new(
-        user.id.clone(),
-        None,
-        None,
-        mnstr_qr_code,
-    );
+    let mut mnstr = Mnstr::new(user.id.clone(), None, None, mnstr_qr_code);
 
     if let Some(error) = mnstr.create().await {
         println!("[collect] Failed to create mnstr: {:?}", error);
@@ -251,31 +254,76 @@ pub async fn create_batch(ctx: &Ctx, mnstrs: Vec<MnstrInput>) -> Result<Vec<Mnst
             ));
             mnstr_params.push((
                 "current_health",
-                mnstr_input.current_health.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_health
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_health", mnstr_input.max_health.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_health",
+                mnstr_input
+                    .max_health
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_attack",
-                mnstr_input.current_attack.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_attack
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_attack", mnstr_input.max_attack.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_attack",
+                mnstr_input
+                    .max_attack
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_defense",
-                mnstr_input.current_defense.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_defense
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_defense", mnstr_input.max_defense.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("current_speed", mnstr_input.current_speed.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("max_speed", mnstr_input.max_speed.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_defense",
+                mnstr_input
+                    .max_defense
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "current_speed",
+                mnstr_input
+                    .current_speed
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "max_speed",
+                mnstr_input
+                    .max_speed
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_intelligence",
-                mnstr_input.current_intelligence.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_intelligence
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
             mnstr_params.push((
                 "max_intelligence",
-                mnstr_input.max_intelligence.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .max_intelligence
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("current_magic", mnstr_input.current_magic.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("max_magic", mnstr_input.max_magic.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "current_magic",
+                mnstr_input
+                    .current_magic
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "max_magic",
+                mnstr_input
+                    .max_magic
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params
         })
         .collect::<Vec<Vec<(&str, Option<DatabaseValue>)>>>();
@@ -379,38 +427,90 @@ pub async fn update_batch(
                 "mnstr_qr_code",
                 mnstr_input.mnstr_qr_code.as_ref().map(|s| s.into()),
             ));
-            mnstr_params.push(("current_level", mnstr_input.current_level.map_or(Some(0.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "current_level",
+                mnstr_input
+                    .current_level
+                    .map_or(Some(0.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_experience",
-                mnstr_input.current_experience.map_or(Some(0.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_experience
+                    .map_or(Some(0.into()), |i| Some(i.into())),
             ));
             mnstr_params.push((
                 "current_health",
-                mnstr_input.current_health.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_health
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_health", mnstr_input.max_health.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_health",
+                mnstr_input
+                    .max_health
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_attack",
-                mnstr_input.current_attack.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_attack
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_attack", mnstr_input.max_attack.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_attack",
+                mnstr_input
+                    .max_attack
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_defense",
-                mnstr_input.current_defense.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_defense
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("max_defense", mnstr_input.max_defense.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("current_speed", mnstr_input.current_speed.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("max_speed", mnstr_input.max_speed.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "max_defense",
+                mnstr_input
+                    .max_defense
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "current_speed",
+                mnstr_input
+                    .current_speed
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "max_speed",
+                mnstr_input
+                    .max_speed
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params.push((
                 "current_intelligence",
-                mnstr_input.current_intelligence.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .current_intelligence
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
             mnstr_params.push((
                 "max_intelligence",
-                mnstr_input.max_intelligence.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+                mnstr_input
+                    .max_intelligence
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
             ));
-            mnstr_params.push(("current_magic", mnstr_input.current_magic.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
-            mnstr_params.push(("max_magic", mnstr_input.max_magic.map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into()))));
+            mnstr_params.push((
+                "current_magic",
+                mnstr_input
+                    .current_magic
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
+            mnstr_params.push((
+                "max_magic",
+                mnstr_input
+                    .max_magic
+                    .map_or(Some(DEFAULT_STAT_VALUE.into()), |i| Some(i.into())),
+            ));
             mnstr_params
         })
         .collect::<Vec<Vec<(&str, Option<DatabaseValue>)>>>();

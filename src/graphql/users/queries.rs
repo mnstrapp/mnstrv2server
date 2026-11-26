@@ -3,7 +3,7 @@ use juniper::FieldError;
 use crate::{
     graphql::{Ctx, users::utils::send_email_verification_code},
     models::user::User,
-    utils::passwords::{generate_verification_code, hash_password},
+    utils::passwords::generate_verification_code,
 };
 
 pub struct UserQueryType;

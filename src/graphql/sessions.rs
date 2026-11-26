@@ -1,12 +1,10 @@
 use juniper::FieldError;
-use uuid::Uuid;
 
 use crate::{
-    delete_resource_where_fields, find_one_unarchived_resource_where_fields,
+    find_one_unarchived_resource_where_fields,
     graphql::Ctx,
-    insert_resource,
     models::{session::Session, user::User},
-    utils::{passwords::hash_password, sessions::validate_session},
+    utils::passwords::hash_password,
 };
 
 pub struct SessionMutationType;
