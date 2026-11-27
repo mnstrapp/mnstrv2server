@@ -4,7 +4,6 @@ extern crate rocket;
 use rocket_cors::CorsOptions;
 use sqlx::postgres::PgPoolOptions;
 use std::{env, net::SocketAddr, sync::Arc};
-use tonic::transport::Server as GrpcServer;
 use tonic_reflection::server::Builder as GrpcReflectionBuilder;
 
 use crate::{
@@ -22,6 +21,7 @@ pub mod proto {
 mod battle;
 mod database;
 mod graphql;
+mod grpc_web;
 mod models;
 mod services;
 mod utils;
@@ -59,7 +59,7 @@ async fn main() -> anyhow::Result<()> {
         .expect("reflection service could not build");
 
     let _ = tokio::spawn(async move {
-        GrpcServer::builder()
+        grpc_web::server_builder()
             .add_service(session_service)
             .add_service(mnstr_service)
             .add_service(users_service)
