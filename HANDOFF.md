@@ -2,6 +2,33 @@
 
 Running log for the MNSTR v2 server, newest first.
 
+## 2026-11-27: gRPC-Web for browsers (`main`)
+
+What changed (commit `b56dff7`):
+
+- The tonic server on `GRPC_PORT` now also speaks gRPC-Web over HTTP/1.1, so the website's `/unregister` page can
+  call `SessionService.Login` and `SessionService.Unregister` straight from the browser. No Envoy needed.
+- `src/grpc_web.rs`: `server_builder()` = `accept_http1(true)` + `tower_http` `CorsLayer` + `tonic_web::GrpcWebLayer`.
+  CORS allows any origin (like `rocket_cors::CorsOptions::default()`), `POST`/`OPTIONS`, the headers
+  `content-type`, `authorization`, `x-grpc-web`, `x-user-agent`, `grpc-timeout`, exposes `grpc-status`,
+  `grpc-message`, `grpc-status-details-bin`, and caches preflights for 24 h. No credentials.
+- Native HTTP/2 gRPC (the app) is unchanged: both layers pass it through.
+- New deps: `tonic-web` 0.14, `tower-http` 0.6 (`cors`), `tower-layer` 0.3.
+- `SessionServiceImpl::login` / `unregister` checked: `login` returns `LoginResponse { session }` with the new token,
+  `unregister` validates the token and returns `UnregisterResponse { success: true }` after deleting the user,
+  its mnstrs and sessions. No changes needed.
+
+Checks run: `cargo check --all-targets` (no errors), `cargo test` (25 passed, 3 new in `grpc_web::tests`:
+CORS preflight, an `application/grpc-web+proto` call over HTTP/1.1, and a native HTTP/2 tonic client call).
+`cargo clippy` adds no new lints (older ones remain in `main.rs` and elsewhere). Not tested: login/unregister
+against Postgres from a real browser.
+
+Deploy: the HTTPS endpoint in front of `GRPC_PORT` must accept HTTP/1.1 (gRPC-Web) and HTTP/2 (app) and pass
+`OPTIONS` through. Behind Cloudflare, proxy a hostname such as `grpc.mnstrapp.com` to the tonic port with gRPC
+enabled in the zone's network settings; the website is then built with `API_URL=https://<that host>`.
+
+Next: point the website's `/unregister` at the deployed host.
+
 ## 2026-11-26: WebSocket battle queue replaced with gRPC `BattleService` (branch `battle`)
 
 What changed (commits `673ae8b`, `be8a493`, `6f8b7e1`):
